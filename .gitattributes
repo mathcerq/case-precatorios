@@ -1,4 +1,7 @@
+# Arquivos do projeto: LF no repositório.
+* text=auto eol=lf
+
 # Os arquivos originais do case precisam ficar byte a byte como vieram
 # (CRLF, Latin-1). Sem isto o core.autocrlf=true do Git para Windows
-# converteria as quebras de linha.
+# converteria as quebras de linha. Esta regra vem depois para prevalecer.
 case-candidato/** -text

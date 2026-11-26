@@ -1,0 +1,3 @@
+# O programa de limpeza usa só a biblioteca padrão.
+# pytest é usado apenas para rodar os testes.
+pytest>=8
