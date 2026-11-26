@@ -221,7 +221,7 @@ def _ocorrencias_ordenadas(ocorrencias: Ocorrencias):
     ordem_dos_arquivos = {}
     for o in ocorrencias.itens:
         ordem_dos_arquivos.setdefault(o.arquivo, len(ordem_dos_arquivos))
-    return sorted(ocorrencias.itens, key=lambda o: (ordem_dos_arquivos[o.arquivo], o.linha))
+    return sorted(ocorrencias.itens, key=lambda o: (ordem_dos_arquivos[o.arquivo], o.posicao))
 
 
 def _dinheiro(valor: Decimal | None) -> str:

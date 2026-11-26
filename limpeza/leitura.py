@@ -15,10 +15,16 @@ SEPARADORES = (",", ";", "\t")
 
 @dataclass
 class Registro:
-    """Uma linha (CSV) ou um objeto (JSON) de entrada."""
+    """Uma linha (CSV) ou um objeto (JSON) de entrada.
+
+    linha é onde o registro começa no arquivo (para citar como evidência).
+    posicao é o número do registro (1, 2, 3...). É ela que identifica o
+    registro, porque num JSON compacto vários objetos ficam na mesma linha.
+    """
     arquivo: str
     linha: int
     dados: dict
+    posicao: int = 0
 
 
 @dataclass
@@ -78,7 +84,7 @@ def ler_csv(caminho: Path, colunas_obrigatorias: set[str]) -> tuple[list[Registr
         dados = dict(zip(cabecalho, (v.strip() for v in valores)))
         if len(valores) != len(cabecalho):
             dados["_erro_colunas"] = f"{len(valores)} colunas, esperado {len(cabecalho)}"
-        registros.append(Registro(caminho.name, leitor.line_num, dados))
+        registros.append(Registro(caminho.name, leitor.line_num, dados, len(registros) + 1))
     return registros, info
 
 
@@ -93,7 +99,7 @@ def ler_json(caminho: Path) -> tuple[list[Registro], InfoArquivo]:
     for posicao, objeto in enumerate(objetos):
         linha = linhas[posicao] if posicao < len(linhas) else 0
         dados = objeto if isinstance(objeto, dict) else {"_erro_objeto": repr(objeto)}
-        registros.append(Registro(caminho.name, linha, dados))
+        registros.append(Registro(caminho.name, linha, dados, posicao + 1))
     return registros, info
 
 

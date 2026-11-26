@@ -16,6 +16,7 @@ DESTINOS = (ACEITO, CORRIGIDO, DESCARTADO, DUVIDA)
 class Ocorrencia:
     arquivo: str
     linha: int
+    posicao: int    # número do registro no arquivo
     chave: str      # número do processo ou evento_id
     destino: str
     motivos: list[str]
@@ -31,17 +32,18 @@ class Ocorrencias:
     def registrar(self, registro: Registro, chave: str, destino: str, motivos: list[str]):
         if destino not in DESTINOS:
             raise ValueError(f"destino desconhecido: {destino}")
-        posicao = (registro.arquivo, registro.linha)
-        if posicao in self._ja_registradas:
+        identificador = (registro.arquivo, registro.posicao)
+        if identificador in self._ja_registradas:
             raise ValueError(f"{registro.arquivo}:{registro.linha} recebeu dois destinos")
-        self._ja_registradas.add(posicao)
-        self.itens.append(Ocorrencia(registro.arquivo, registro.linha, chave, destino, list(motivos)))
+        self._ja_registradas.add(identificador)
+        self.itens.append(Ocorrencia(registro.arquivo, registro.linha, registro.posicao,
+                                     chave, destino, list(motivos)))
 
     def conferir(self, registros: list[Registro]):
         """Falha se alguma linha lida ficou sem destino."""
         sem_destino = [
             f"{r.arquivo}:{r.linha}" for r in registros
-            if (r.arquivo, r.linha) not in self._ja_registradas
+            if (r.arquivo, r.posicao) not in self._ja_registradas
         ]
         if sem_destino:
             raise AssertionError(f"linhas sem destino: {sem_destino}")
