@@ -1,0 +1,4 @@
+# O programa usa só a biblioteca padrão. A exceção é o Windows, que não traz
+# a base de fusos horários IANA: sem o tzdata, ZoneInfo("America/Sao_Paulo")
+# falha. Linux e macOS usam a base do sistema.
+tzdata; sys_platform == "win32"
