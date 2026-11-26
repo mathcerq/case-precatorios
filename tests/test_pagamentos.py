@@ -153,3 +153,15 @@ def test_toda_linha_de_entrada_tem_destino(criar_entrada):
     resultado = executar(criar_entrada(eventos))  # executar já chama ocorrencias.conferir
     linhas_de_pagamento = [o for o in resultado.ocorrencias.itens if o.arquivo == "pagamentos.json"]
     assert len(linhas_de_pagamento) == len(eventos)
+
+
+def test_processo_como_numero_vai_para_duvida_sem_quebrar(criar_entrada):
+    resultado = executar(criar_entrada([evento("ev-1", 100, processo=1234510201982600)]))
+    assert resultado.pagamentos.em_duvida[0].evento_id == "ev-1"
+
+
+def test_duvida_na_deduplicacao_conta_no_precatorio_mesmo_sem_mascara(criar_entrada):
+    sem_mascara = PROCESSO_A.replace("-", "").replace(".", "")
+    resultado = executar(criar_entrada([evento("ev-1", 100, processo=sem_mascara),
+                                        evento("ev-1", 200, processo=sem_mascara)]))
+    assert resultado.pagamentos.totais[PROCESSO_A].eventos_em_duvida == 2

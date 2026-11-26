@@ -38,6 +38,11 @@ def test_trocar_um_digito_invalida_o_dv():
     assert not dv_cnj_valido(trocado)
 
 
+def test_cnj_que_veio_como_numero_perdeu_os_zeros_e_e_erro():
+    with pytest.raises(ErroDeFormato):
+        normalizar_cnj(234562120208260053)  # 00234562120208260053 sem os zeros
+
+
 @pytest.mark.parametrize("texto", ["", None, "123", "0012345-10.2019.8.26.005",
                                    "0012345/10.2019.8.26.0053", "0012345-10.2019.8.26.0053x"])
 def test_cnj_fora_do_padrao_e_erro(texto):

@@ -22,14 +22,16 @@ class ErroDeFormato(ValueError):
 
 # ---------------------------------------------------------------- número CNJ
 
-def normalizar_cnj(texto: str | None) -> tuple[str, bool]:
+def normalizar_cnj(texto) -> tuple[str, bool]:
     """Devolve (20 dígitos, veio_sem_mascara).
 
     Aceita só os dois formatos que aparecem nos arquivos: com máscara
     NNNNNNN-DD.AAAA.J.TR.OOOO ou 20 dígitos seguidos. Qualquer outra coisa
     é erro, para não "consertar" um número digitado errado.
     """
-    texto = (texto or "").strip()
+    # Se vier como número no JSON, os zeros à esquerda já se perderam: o texto
+    # fica com menos de 20 dígitos e cai no erro abaixo, como deve.
+    texto = "" if texto is None else str(texto).strip()
     if _CNJ_COM_MASCARA.match(texto):
         return re.sub(r"\D", "", texto), False
     if _CNJ_SEM_MASCARA.match(texto):

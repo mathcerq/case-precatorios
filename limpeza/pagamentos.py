@@ -264,7 +264,11 @@ def _mandar_para_duvida(registro, motivos, ocorrencias, resultado, processo=None
     evento_id = str(registro.dados.get("evento_id") or "(sem id)")
     ocorrencias.registrar(registro, evento_id, DUVIDA, motivos)
     if processo is None:
-        processo = str(registro.dados.get("processo"))
+        bruto = registro.dados.get("processo")
+        try:
+            processo = formatar_cnj(normalizar_cnj(bruto)[0])
+        except ErroDeFormato:
+            processo = str(bruto)
     if valor is None:
         try:
             valor = ler_valor(registro.dados.get("valor"))
