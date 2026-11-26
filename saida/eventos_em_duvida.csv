@@ -1,0 +1,5 @@
+evento_id,processo,valor,origem,motivos
+ev-010,,750.00,pagamentos.json:90,número do processo vazio: não dá para saber de qual precatório é o pagamento
+ev-001,0012345-10.2019.8.26.0053,15500.00,pagamentos.json:66,"pago em 2025-03-10, antes da apresentação do precatório em 2025-04-02"
+ev-004,0023456-21.2020.8.26.0053,,pagamentos.json:34,valor ausente (null); precatório divergente (ver conciliação)
+ev-009,0056789-54.2017.4.03.6100,-200.00,pagamentos.json:82,precatório em dúvida (consta só no hub.csv; o tribunal.csv (fonte da verdade) não lista este processo); valor -200 não positivo para o tipo 'pagamento': pode ser estorno com tipo errado ou erro de sinal

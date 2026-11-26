@@ -1,0 +1,6 @@
+processo,ente_devedor,valor_face,apresentado_em,prazo_pagamento,prazo_no_hub,situacao,origem,alertas
+0012345-10.2019.8.26.0053,Município de São Paulo,45000.00,2025-04-02,2026-12-31,2027-12-31,conciliado,tribunal.csv:2,dígito verificador do CNJ inválido (esperado 72); prazo_pagamento no hub (2027-12-31) diferente do correto (2026-12-31)
+0023456-21.2020.8.26.0053,Município de São Paulo,30000.00,2025-04-03,2027-12-31,2027-12-31,divergente,tribunal.csv:3,dígito verificador do CNJ inválido (esperado 19); valor_face diverge do hub ('31000.00'); usado o do tribunal
+0034567-32.2018.8.26.0405,Estado de São Paulo,12500.00,2024-02-29,2025-12-31,2025-12-31,conciliado,tribunal.csv:4,dígito verificador do CNJ inválido (esperado 79)
+0045678-43.2021.5.02.0011,União,9800.00,2025-04-02,2026-12-31,2026-12-31,divergente,tribunal.csv:5,dígito verificador do CNJ inválido (esperado 91); ente_devedor diverge do hub ('Município de Santos'); usado o do tribunal
+0067890-65.2016.8.26.0053,Município de São Paulo,7000.00,2023-12-31,2025-12-31,,ausente no hub,tribunal.csv:6,dígito verificador do CNJ inválido (esperado 35); ausente no hub.csv

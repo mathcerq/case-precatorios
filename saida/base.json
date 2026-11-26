@@ -1,0 +1,476 @@
+{
+  "precatorios": [
+    {
+      "processo": "0012345-10.2019.8.26.0053",
+      "ente_devedor": "Município de São Paulo",
+      "valor_face": "45000.00",
+      "apresentado_em": "2025-04-02",
+      "prazo_pagamento": "2026-12-31",
+      "prazo_no_hub": "2027-12-31",
+      "situacao": "conciliado",
+      "origem": "tribunal.csv:2",
+      "alertas": "dígito verificador do CNJ inválido (esperado 72); prazo_pagamento no hub (2027-12-31) diferente do correto (2026-12-31)"
+    },
+    {
+      "processo": "0023456-21.2020.8.26.0053",
+      "ente_devedor": "Município de São Paulo",
+      "valor_face": "30000.00",
+      "apresentado_em": "2025-04-03",
+      "prazo_pagamento": "2027-12-31",
+      "prazo_no_hub": "2027-12-31",
+      "situacao": "divergente",
+      "origem": "tribunal.csv:3",
+      "alertas": "dígito verificador do CNJ inválido (esperado 19); valor_face diverge do hub ('31000.00'); usado o do tribunal"
+    },
+    {
+      "processo": "0034567-32.2018.8.26.0405",
+      "ente_devedor": "Estado de São Paulo",
+      "valor_face": "12500.00",
+      "apresentado_em": "2024-02-29",
+      "prazo_pagamento": "2025-12-31",
+      "prazo_no_hub": "2025-12-31",
+      "situacao": "conciliado",
+      "origem": "tribunal.csv:4",
+      "alertas": "dígito verificador do CNJ inválido (esperado 79)"
+    },
+    {
+      "processo": "0045678-43.2021.5.02.0011",
+      "ente_devedor": "União",
+      "valor_face": "9800.00",
+      "apresentado_em": "2025-04-02",
+      "prazo_pagamento": "2026-12-31",
+      "prazo_no_hub": "2026-12-31",
+      "situacao": "divergente",
+      "origem": "tribunal.csv:5",
+      "alertas": "dígito verificador do CNJ inválido (esperado 91); ente_devedor diverge do hub ('Município de Santos'); usado o do tribunal"
+    },
+    {
+      "processo": "0067890-65.2016.8.26.0053",
+      "ente_devedor": "Município de São Paulo",
+      "valor_face": "7000.00",
+      "apresentado_em": "2023-12-31",
+      "prazo_pagamento": "2025-12-31",
+      "prazo_no_hub": "",
+      "situacao": "ausente no hub",
+      "origem": "tribunal.csv:6",
+      "alertas": "dígito verificador do CNJ inválido (esperado 35); ausente no hub.csv"
+    }
+  ],
+  "precatorios_em_duvida": [
+    {
+      "processo": "0056789-54.2017.4.03.6100",
+      "motivo": "consta só no hub.csv; o tribunal.csv (fonte da verdade) não lista este processo"
+    }
+  ],
+  "pagamentos_validos": [
+    {
+      "evento_id": "ev-002",
+      "processo": "0012345-10.2019.8.26.0053",
+      "tipo": "pagamento",
+      "valor": "2500.50",
+      "valor_com_sinal": "2500.50",
+      "data_pagamento": "2025-04-10",
+      "atualizado_em": "2025-04-10T09:00:00-03:00",
+      "destino": "corrigido",
+      "origem": "pagamentos.json:10"
+    },
+    {
+      "evento_id": "ev-003",
+      "processo": "0023456-21.2020.8.26.0053",
+      "tipo": "pagamento",
+      "valor": "8000.00",
+      "valor_com_sinal": "8000.00",
+      "data_pagamento": "2025-05-02",
+      "atualizado_em": "2025-05-02T11:00:00-03:00",
+      "destino": "aceito",
+      "origem": "pagamentos.json:18"
+    },
+    {
+      "evento_id": "ev-005",
+      "processo": "0023456-21.2020.8.26.0053",
+      "tipo": "pagamento",
+      "valor": "1200.00",
+      "valor_com_sinal": "1200.00",
+      "data_pagamento": "2025-06-01",
+      "atualizado_em": "2025-06-01T10:00:00-03:00",
+      "destino": "corrigido",
+      "origem": "pagamentos.json:42"
+    },
+    {
+      "evento_id": "ev-006",
+      "processo": "0034567-32.2018.8.26.0405",
+      "tipo": "pagamento",
+      "valor": "5000.00",
+      "valor_com_sinal": "5000.00",
+      "data_pagamento": "2025-02-20",
+      "atualizado_em": "2025-02-20T10:00:00-03:00",
+      "destino": "aceito",
+      "origem": "pagamentos.json:50"
+    },
+    {
+      "evento_id": "ev-007",
+      "processo": "0034567-32.2018.8.26.0405",
+      "tipo": "estorno",
+      "valor": "5000.00",
+      "valor_com_sinal": "-5000.00",
+      "data_pagamento": "2025-02-21",
+      "atualizado_em": "2025-02-21T10:00:00-03:00",
+      "destino": "aceito",
+      "origem": "pagamentos.json:58"
+    },
+    {
+      "evento_id": "ev-008",
+      "processo": "0045678-43.2021.5.02.0011",
+      "tipo": "pagamento",
+      "valor": "3000.00",
+      "valor_com_sinal": "3000.00",
+      "data_pagamento": "2025-07-15",
+      "atualizado_em": "2025-07-15T10:00:00-03:00",
+      "destino": "aceito",
+      "origem": "pagamentos.json:74"
+    },
+    {
+      "evento_id": "ev-011",
+      "processo": "0067890-65.2016.8.26.0053",
+      "tipo": "pagamento",
+      "valor": "4000.00",
+      "valor_com_sinal": "4000.00",
+      "data_pagamento": "2025-08-10",
+      "atualizado_em": "2025-08-10T10:00:00-03:00",
+      "destino": "aceito",
+      "origem": "pagamentos.json:98"
+    }
+  ],
+  "eventos_em_duvida": [
+    {
+      "evento_id": "ev-010",
+      "processo": "",
+      "valor": "750.00",
+      "origem": "pagamentos.json:90",
+      "motivos": "número do processo vazio: não dá para saber de qual precatório é o pagamento"
+    },
+    {
+      "evento_id": "ev-001",
+      "processo": "0012345-10.2019.8.26.0053",
+      "valor": "15500.00",
+      "origem": "pagamentos.json:66",
+      "motivos": "pago em 2025-03-10, antes da apresentação do precatório em 2025-04-02"
+    },
+    {
+      "evento_id": "ev-004",
+      "processo": "0023456-21.2020.8.26.0053",
+      "valor": "",
+      "origem": "pagamentos.json:34",
+      "motivos": "valor ausente (null); precatório divergente (ver conciliação)"
+    },
+    {
+      "evento_id": "ev-009",
+      "processo": "0056789-54.2017.4.03.6100",
+      "valor": "-200.00",
+      "origem": "pagamentos.json:82",
+      "motivos": "precatório em dúvida (consta só no hub.csv; o tribunal.csv (fonte da verdade) não lista este processo); valor -200 não positivo para o tipo 'pagamento': pode ser estorno com tipo errado ou erro de sinal"
+    }
+  ],
+  "total_por_processo": [
+    {
+      "processo": "0012345-10.2019.8.26.0053",
+      "ente_devedor": "Município de São Paulo",
+      "valor_face": "45000.00",
+      "total_pago": "2500.50",
+      "percentual_pago": "5.56",
+      "pagamentos": 1,
+      "estornos": 0,
+      "eventos_em_duvida": 1,
+      "valor_em_duvida": "15500.00",
+      "prazo_pagamento": "2026-12-31",
+      "alertas": ""
+    },
+    {
+      "processo": "0023456-21.2020.8.26.0053",
+      "ente_devedor": "Município de São Paulo",
+      "valor_face": "30000.00",
+      "total_pago": "9200.00",
+      "percentual_pago": "30.67",
+      "pagamentos": 2,
+      "estornos": 0,
+      "eventos_em_duvida": 1,
+      "valor_em_duvida": "0.00",
+      "prazo_pagamento": "2027-12-31",
+      "alertas": ""
+    },
+    {
+      "processo": "0034567-32.2018.8.26.0405",
+      "ente_devedor": "Estado de São Paulo",
+      "valor_face": "12500.00",
+      "total_pago": "0.00",
+      "percentual_pago": "0.00",
+      "pagamentos": 1,
+      "estornos": 1,
+      "eventos_em_duvida": 0,
+      "valor_em_duvida": "0.00",
+      "prazo_pagamento": "2025-12-31",
+      "alertas": ""
+    },
+    {
+      "processo": "0045678-43.2021.5.02.0011",
+      "ente_devedor": "União",
+      "valor_face": "9800.00",
+      "total_pago": "3000.00",
+      "percentual_pago": "30.61",
+      "pagamentos": 1,
+      "estornos": 0,
+      "eventos_em_duvida": 0,
+      "valor_em_duvida": "0.00",
+      "prazo_pagamento": "2026-12-31",
+      "alertas": ""
+    },
+    {
+      "processo": "0067890-65.2016.8.26.0053",
+      "ente_devedor": "Município de São Paulo",
+      "valor_face": "7000.00",
+      "total_pago": "4000.00",
+      "percentual_pago": "57.14",
+      "pagamentos": 1,
+      "estornos": 0,
+      "eventos_em_duvida": 0,
+      "valor_em_duvida": "0.00",
+      "prazo_pagamento": "2025-12-31",
+      "alertas": ""
+    }
+  ],
+  "divergencias": [
+    {
+      "processo": "0012345-10.2019.8.26.0053",
+      "campo": "prazo_pagamento",
+      "correto": "2026-12-31",
+      "no_hub": "2027-12-31",
+      "decisao": "vale o recalculado"
+    },
+    {
+      "processo": "0023456-21.2020.8.26.0053",
+      "campo": "valor_face",
+      "correto": "30000.00",
+      "no_hub": "31000.00",
+      "decisao": "vale o tribunal"
+    },
+    {
+      "processo": "0045678-43.2021.5.02.0011",
+      "campo": "ente_devedor",
+      "correto": "União",
+      "no_hub": "Município de Santos",
+      "decisao": "vale o tribunal"
+    },
+    {
+      "processo": "0056789-54.2017.4.03.6100",
+      "campo": "prazo_pagamento",
+      "correto": "2026-12-31",
+      "no_hub": "2027-12-31",
+      "decisao": "precatório em dúvida; se for confirmado, vale o recalculado"
+    }
+  ],
+  "ocorrencias": [
+    {
+      "arquivo": "tribunal.csv",
+      "linha": 2,
+      "chave": "0012345-10.2019.8.26.0053",
+      "destino": "corrigido",
+      "motivos": "valor_face em formato BR (45.000,00) convertido para 45000.00; dígito verificador do CNJ inválido (esperado 72)"
+    },
+    {
+      "arquivo": "tribunal.csv",
+      "linha": 3,
+      "chave": "0023456-21.2020.8.26.0053",
+      "destino": "corrigido",
+      "motivos": "valor_face em formato BR (30.000,00) convertido para 30000.00; dígito verificador do CNJ inválido (esperado 19)"
+    },
+    {
+      "arquivo": "tribunal.csv",
+      "linha": 4,
+      "chave": "0034567-32.2018.8.26.0405",
+      "destino": "corrigido",
+      "motivos": "valor_face em formato BR (12.500,00) convertido para 12500.00; dígito verificador do CNJ inválido (esperado 79)"
+    },
+    {
+      "arquivo": "tribunal.csv",
+      "linha": 5,
+      "chave": "0045678-43.2021.5.02.0011",
+      "destino": "corrigido",
+      "motivos": "valor_face em formato BR (9.800,00) convertido para 9800.00; dígito verificador do CNJ inválido (esperado 91)"
+    },
+    {
+      "arquivo": "tribunal.csv",
+      "linha": 6,
+      "chave": "0067890-65.2016.8.26.0053",
+      "destino": "corrigido",
+      "motivos": "valor_face em formato BR (7.000,00) convertido para 7000.00; dígito verificador do CNJ inválido (esperado 35)"
+    },
+    {
+      "arquivo": "hub.csv",
+      "linha": 2,
+      "chave": "0012345-10.2019.8.26.0053",
+      "destino": "corrigido",
+      "motivos": "prazo_pagamento 2027-12-31 substituído por 2026-12-31 (vale o recalculado); mesmo ente com grafia diferente ('MUNICIPIO DE SAO PAULO' x 'Município de São Paulo'); conciliado com tribunal.csv:2"
+    },
+    {
+      "arquivo": "hub.csv",
+      "linha": 3,
+      "chave": "0023456-21.2020.8.26.0053",
+      "destino": "corrigido",
+      "motivos": "número sem máscara (00234562120208260053) formatado como 0023456-21.2020.8.26.0053; valor_face '31000.00' substituído por '30000.00' do tribunal; conciliado com tribunal.csv:3"
+    },
+    {
+      "arquivo": "hub.csv",
+      "linha": 4,
+      "chave": "0034567-32.2018.8.26.0405",
+      "destino": "aceito",
+      "motivos": "conciliado com tribunal.csv:4"
+    },
+    {
+      "arquivo": "hub.csv",
+      "linha": 5,
+      "chave": "0045678-43.2021.5.02.0011",
+      "destino": "corrigido",
+      "motivos": "ente_devedor 'Município de Santos' substituído por 'União' do tribunal; apresentado_em: data e hora convertida para o horário de Brasília; conciliado com tribunal.csv:5"
+    },
+    {
+      "arquivo": "hub.csv",
+      "linha": 6,
+      "chave": "0056789-54.2017.4.03.6100",
+      "destino": "duvida",
+      "motivos": "consta só no hub.csv; o tribunal.csv (fonte da verdade) não lista este processo; dígito verificador do CNJ inválido (esperado 37); prazo_pagamento 2027-12-31 no hub; o correto seria 2026-12-31"
+    },
+    {
+      "arquivo": "apresentacoes.json",
+      "linha": 2,
+      "chave": "0012345-10.2019.8.26.0053",
+      "destino": "aceito",
+      "motivos": ""
+    },
+    {
+      "arquivo": "apresentacoes.json",
+      "linha": 6,
+      "chave": "0023456-21.2020.8.26.0053",
+      "destino": "aceito",
+      "motivos": ""
+    },
+    {
+      "arquivo": "apresentacoes.json",
+      "linha": 10,
+      "chave": "0034567-32.2018.8.26.0405",
+      "destino": "aceito",
+      "motivos": ""
+    },
+    {
+      "arquivo": "apresentacoes.json",
+      "linha": 14,
+      "chave": "0045678-43.2021.5.02.0011",
+      "destino": "aceito",
+      "motivos": "apresentado_em: data e hora convertida para o horário de Brasília"
+    },
+    {
+      "arquivo": "apresentacoes.json",
+      "linha": 18,
+      "chave": "0056789-54.2017.4.03.6100",
+      "destino": "duvida",
+      "motivos": "precatório em dúvida (só no hub.csv); apresentado_em: data e hora convertida para o horário de Brasília (em 2025-04-03T01:00:00Z o dia muda para 2025-04-02)"
+    },
+    {
+      "arquivo": "apresentacoes.json",
+      "linha": 22,
+      "chave": "0067890-65.2016.8.26.0053",
+      "destino": "aceito",
+      "motivos": ""
+    },
+    {
+      "arquivo": "pagamentos.json",
+      "linha": 2,
+      "chave": "ev-001",
+      "destino": "descartado",
+      "motivos": "substituída pela versão de pagamentos.json:66 (atualizado_em 2025-03-11T09:00:00-03:00; mudou valor: 15000.0 -> 15500.0)"
+    },
+    {
+      "arquivo": "pagamentos.json",
+      "linha": 10,
+      "chave": "ev-002",
+      "destino": "corrigido",
+      "motivos": "valor em texto ('2.500,50') convertido para 2500.50; data_pagamento '10/04/2025': data em DD/MM/AAAA convertida (2025-04-10)"
+    },
+    {
+      "arquivo": "pagamentos.json",
+      "linha": 18,
+      "chave": "ev-003",
+      "destino": "aceito",
+      "motivos": "precatório divergente (ver conciliação)"
+    },
+    {
+      "arquivo": "pagamentos.json",
+      "linha": 26,
+      "chave": "ev-002",
+      "destino": "descartado",
+      "motivos": "cópia idêntica de pagamentos.json:10"
+    },
+    {
+      "arquivo": "pagamentos.json",
+      "linha": 34,
+      "chave": "ev-004",
+      "destino": "duvida",
+      "motivos": "valor ausente (null); precatório divergente (ver conciliação)"
+    },
+    {
+      "arquivo": "pagamentos.json",
+      "linha": 42,
+      "chave": "ev-005",
+      "destino": "corrigido",
+      "motivos": "processo sem máscara (00234562120208260053) formatado como 0023456-21.2020.8.26.0053; precatório divergente (ver conciliação)"
+    },
+    {
+      "arquivo": "pagamentos.json",
+      "linha": 50,
+      "chave": "ev-006",
+      "destino": "aceito",
+      "motivos": ""
+    },
+    {
+      "arquivo": "pagamentos.json",
+      "linha": 58,
+      "chave": "ev-007",
+      "destino": "aceito",
+      "motivos": "estorno: subtrai do total pago (a documentação diz que o tipo é sempre 'pagamento')"
+    },
+    {
+      "arquivo": "pagamentos.json",
+      "linha": 66,
+      "chave": "ev-001",
+      "destino": "duvida",
+      "motivos": "pago em 2025-03-10, antes da apresentação do precatório em 2025-04-02"
+    },
+    {
+      "arquivo": "pagamentos.json",
+      "linha": 74,
+      "chave": "ev-008",
+      "destino": "aceito",
+      "motivos": "precatório divergente (ver conciliação)"
+    },
+    {
+      "arquivo": "pagamentos.json",
+      "linha": 82,
+      "chave": "ev-009",
+      "destino": "duvida",
+      "motivos": "precatório em dúvida (consta só no hub.csv; o tribunal.csv (fonte da verdade) não lista este processo); valor -200 não positivo para o tipo 'pagamento': pode ser estorno com tipo errado ou erro de sinal"
+    },
+    {
+      "arquivo": "pagamentos.json",
+      "linha": 90,
+      "chave": "ev-010",
+      "destino": "duvida",
+      "motivos": "número do processo vazio: não dá para saber de qual precatório é o pagamento"
+    },
+    {
+      "arquivo": "pagamentos.json",
+      "linha": 98,
+      "chave": "ev-011",
+      "destino": "aceito",
+      "motivos": "precatório ausente no hub (ver conciliação)"
+    }
+  ]
+}

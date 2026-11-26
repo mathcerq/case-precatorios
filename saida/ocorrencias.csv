@@ -1,0 +1,30 @@
+arquivo,linha,chave,destino,motivos
+tribunal.csv,2,0012345-10.2019.8.26.0053,corrigido,"valor_face em formato BR (45.000,00) convertido para 45000.00; dígito verificador do CNJ inválido (esperado 72)"
+tribunal.csv,3,0023456-21.2020.8.26.0053,corrigido,"valor_face em formato BR (30.000,00) convertido para 30000.00; dígito verificador do CNJ inválido (esperado 19)"
+tribunal.csv,4,0034567-32.2018.8.26.0405,corrigido,"valor_face em formato BR (12.500,00) convertido para 12500.00; dígito verificador do CNJ inválido (esperado 79)"
+tribunal.csv,5,0045678-43.2021.5.02.0011,corrigido,"valor_face em formato BR (9.800,00) convertido para 9800.00; dígito verificador do CNJ inválido (esperado 91)"
+tribunal.csv,6,0067890-65.2016.8.26.0053,corrigido,"valor_face em formato BR (7.000,00) convertido para 7000.00; dígito verificador do CNJ inválido (esperado 35)"
+hub.csv,2,0012345-10.2019.8.26.0053,corrigido,prazo_pagamento 2027-12-31 substituído por 2026-12-31 (vale o recalculado); mesmo ente com grafia diferente ('MUNICIPIO DE SAO PAULO' x 'Município de São Paulo'); conciliado com tribunal.csv:2
+hub.csv,3,0023456-21.2020.8.26.0053,corrigido,número sem máscara (00234562120208260053) formatado como 0023456-21.2020.8.26.0053; valor_face '31000.00' substituído por '30000.00' do tribunal; conciliado com tribunal.csv:3
+hub.csv,4,0034567-32.2018.8.26.0405,aceito,conciliado com tribunal.csv:4
+hub.csv,5,0045678-43.2021.5.02.0011,corrigido,ente_devedor 'Município de Santos' substituído por 'União' do tribunal; apresentado_em: data e hora convertida para o horário de Brasília; conciliado com tribunal.csv:5
+hub.csv,6,0056789-54.2017.4.03.6100,duvida,consta só no hub.csv; o tribunal.csv (fonte da verdade) não lista este processo; dígito verificador do CNJ inválido (esperado 37); prazo_pagamento 2027-12-31 no hub; o correto seria 2026-12-31
+apresentacoes.json,2,0012345-10.2019.8.26.0053,aceito,
+apresentacoes.json,6,0023456-21.2020.8.26.0053,aceito,
+apresentacoes.json,10,0034567-32.2018.8.26.0405,aceito,
+apresentacoes.json,14,0045678-43.2021.5.02.0011,aceito,apresentado_em: data e hora convertida para o horário de Brasília
+apresentacoes.json,18,0056789-54.2017.4.03.6100,duvida,precatório em dúvida (só no hub.csv); apresentado_em: data e hora convertida para o horário de Brasília (em 2025-04-03T01:00:00Z o dia muda para 2025-04-02)
+apresentacoes.json,22,0067890-65.2016.8.26.0053,aceito,
+pagamentos.json,2,ev-001,descartado,substituída pela versão de pagamentos.json:66 (atualizado_em 2025-03-11T09:00:00-03:00; mudou valor: 15000.0 -> 15500.0)
+pagamentos.json,10,ev-002,corrigido,"valor em texto ('2.500,50') convertido para 2500.50; data_pagamento '10/04/2025': data em DD/MM/AAAA convertida (2025-04-10)"
+pagamentos.json,18,ev-003,aceito,precatório divergente (ver conciliação)
+pagamentos.json,26,ev-002,descartado,cópia idêntica de pagamentos.json:10
+pagamentos.json,34,ev-004,duvida,valor ausente (null); precatório divergente (ver conciliação)
+pagamentos.json,42,ev-005,corrigido,processo sem máscara (00234562120208260053) formatado como 0023456-21.2020.8.26.0053; precatório divergente (ver conciliação)
+pagamentos.json,50,ev-006,aceito,
+pagamentos.json,58,ev-007,aceito,estorno: subtrai do total pago (a documentação diz que o tipo é sempre 'pagamento')
+pagamentos.json,66,ev-001,duvida,"pago em 2025-03-10, antes da apresentação do precatório em 2025-04-02"
+pagamentos.json,74,ev-008,aceito,precatório divergente (ver conciliação)
+pagamentos.json,82,ev-009,duvida,precatório em dúvida (consta só no hub.csv; o tribunal.csv (fonte da verdade) não lista este processo); valor -200 não positivo para o tipo 'pagamento': pode ser estorno com tipo errado ou erro de sinal
+pagamentos.json,90,ev-010,duvida,número do processo vazio: não dá para saber de qual precatório é o pagamento
+pagamentos.json,98,ev-011,aceito,precatório ausente no hub (ver conciliação)

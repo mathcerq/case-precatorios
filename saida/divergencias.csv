@@ -1,0 +1,5 @@
+processo,campo,correto,no_hub,decisao
+0012345-10.2019.8.26.0053,prazo_pagamento,2026-12-31,2027-12-31,vale o recalculado
+0023456-21.2020.8.26.0053,valor_face,30000.00,31000.00,vale o tribunal
+0045678-43.2021.5.02.0011,ente_devedor,União,Município de Santos,vale o tribunal
+0056789-54.2017.4.03.6100,prazo_pagamento,2026-12-31,2027-12-31,"precatório em dúvida; se for confirmado, vale o recalculado"
