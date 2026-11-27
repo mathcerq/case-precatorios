@@ -10,14 +10,27 @@ Análise dos arquivos de integração com o tribunal e um programa que lê os ar
 
 Python 3.10 ou mais recente. O programa usa só a biblioteca padrão; no Windows precisa do `tzdata`, porque o Windows não traz a base de fusos horários.
 
-```bash
-python -m venv .venv
-.venv/Scripts/activate          # Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt -r requirements-dev.txt
+No Windows (PowerShell ou cmd), sem precisar ativar o ambiente virtual:
 
-python -m limpeza --entrada case-candidato/dados --saida saida
-python -m pytest
 ```
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt -r requirements-dev.txt
+
+.venv\Scripts\python -m limpeza --entrada case-candidato/dados --saida saida
+.venv\Scripts\python -m pytest
+```
+
+No Linux ou macOS:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt -r requirements-dev.txt
+
+.venv/bin/python -m limpeza --entrada case-candidato/dados --saida saida
+.venv/bin/python -m pytest
+```
+
+Chamar o Python de dentro do `.venv` evita o `activate`, que o PowerShell bloqueia por padrão ("a execução de scripts foi desabilitada neste sistema").
 
 Opções: `--dv-bloqueante` manda para dúvida os processos com dígito verificador CNJ inválido (o padrão é só alertar, porque os números do case são fictícios e todos falham).
 
