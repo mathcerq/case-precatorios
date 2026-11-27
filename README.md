@@ -78,7 +78,7 @@ analise/           análise inicial e scripts de inspeção usados antes do cód
 
 ## Uso de IA
 
-Usei o Claude Code (Claude Opus 5.5) como par de programação, em etapas com pausas para eu revisar:
+Usei o Claude Code (Claude Opus 5.5) como par de programação, em etapas com pausas para eu revisar (o prompt que usei está em [`PROMPT_CLAUDE_CODE.md`](PROMPT_CLAUDE_CODE.md)):
 
 1. **Análise antes de código.** Pedi a inspeção byte a byte dos arquivos e o cruzamento entre eles. A IA montou a tabela de problemas, a conta do total pago e propôs uma decisão para cada ponto em aberto; eu revisei e aprovei (ev-001 em dúvida, DV como alerta, tribunal como fonte da verdade, 0056789 em dúvida).
 2. **Estrutura e regras antes de implementar.** Aprovei os módulos e a tabela de regras de decisão antes do código.
