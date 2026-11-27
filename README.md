@@ -78,8 +78,6 @@ analise/           análise inicial e scripts de inspeção usados antes do cód
 
 ## Uso de IA
 
-> **Rascunho para revisar junto** (combinado escrever esta parte no final, com base no que realmente aconteceu).
-
 Usei o Claude Code (Claude Opus 5.5) como par de programação, em etapas com pausas para eu revisar:
 
 1. **Análise antes de código.** Pedi a inspeção byte a byte dos arquivos e o cruzamento entre eles. A IA montou a tabela de problemas, a conta do total pago e propôs uma decisão para cada ponto em aberto; eu revisei e aprovei (ev-001 em dúvida, DV como alerta, tribunal como fonte da verdade, 0056789 em dúvida).
@@ -93,4 +91,5 @@ Como conferi o que ela produziu:
 - Os testes acharam um bug real: registros de um JSON compacto (todos na linha 1) eram confundidos. Está corrigido e com teste.
 - O SQL foi executado num PostgreSQL de verdade (`sql/testar_migracao.mjs`), a partir do `schema.sql` original.
 - Um teste confere o hash dos arquivos originais, e o primeiro commit contém só eles.
-- _(completar: o que eu mesmo revisei linha a linha, o que discordei ou mudei, o que ainda não confio.)_
+- Li o `DIAGNOSTICO.md` inteiro e o código, rodei o programa e os testes no meu computador e comparei a saída com os arquivos originais linha a linha (por exemplo, `hub.csv` ao lado de `saida/ocorrencias.csv`, conferindo o destino e o motivo de cada linha). Não encontrei nada que precisasse mudar na análise nem no programa.
+- Rodar no meu Windows mostrou um problema nas instruções: o PowerShell bloqueia o `activate` do ambiente virtual. Troquei o "Como rodar" para chamar o Python de dentro do `.venv`, o que funciona sem mudar configuração do sistema.
